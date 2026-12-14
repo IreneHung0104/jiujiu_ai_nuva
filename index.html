@@ -4,26 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>酒酒小編室</title>
-<meta name="description" content="火鍋店社群小編工具：店貓當 Threads 小編人設，老闆上傳手機照片，AI 依人設和每週更新的時事梗寫三版貼文，並做公關與法規體檢、記錄過去配圖避免重複。另有每週拍攝建議、人設設定問卷與梗的紅綠燈雷達。深色深夜食堂風格。">
+<meta name="description" content="川魚堂店貓酒酒的 Threads 小編工具：上傳照片、選梗，貼給 Claude 寫三版貼文，並自動做發文前體檢。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1b0d0c;--pan:#2a1513;--pan2:#371c19;--ink:#f8ede3;--mute:#c9b2a4;--chili:#ff5b3a;--herb:#9fd08b;--gold:#f2c14e;--line:#4a2a25}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.12;margin:0;font-weight:900}
-h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:10px}
-h3{font-size:19px}
-p{margin:0 0 10px}
+body{font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:900}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0 0 8px}
 a{color:var(--gold)}
-.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mute);max-width:68ch}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
 .small{font-size:13px;color:var(--mute)}
 button,select,textarea,input{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--pan2);padding:8px 18px;cursor:pointer}
-button:disabled{opacity:.55;cursor:default}
 .pri{background:var(--chili);border-color:var(--chili);color:#fff;font-weight:700}
 textarea,select,input[type=text],input[type=number]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
 textarea{resize:vertical}
@@ -32,25 +30,31 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button[aria-pressed=true]{background:var(--chili);border-color:var(--chili);color:#fff}
 .note{background:var(--pan2);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:15px;margin:10px 0}
-html{scroll-padding-top:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.empty{background:var(--bg);border-radius:14px;padding:18px;color:var(--mute)}
+details>summary{cursor:pointer;color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 85% 10%,#4a1d16 0%,var(--bg) 60%);padding-bottom:20px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,6vw,60px);margin:10px 0 14px}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#4a1d16 0%,var(--bg) 60%);padding-bottom:12px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,60px);margin:10px 0 12px}
 .tag{display:inline-block;font-size:14px;color:var(--bg);background:var(--gold);border-radius:6px;padding:2px 10px;font-weight:700}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.lede{color:var(--mute);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
 .facts div{border-top:2px solid var(--chili);padding-top:8px}
-.facts b{display:block;font-size:clamp(20px,2.4vw,28px);font-weight:900}
+.facts b{display:block;font-size:clamp(18px,2.2vw,26px);font-weight:900}
 .facts span{font-size:13px;color:var(--mute)}
 .hero svg{width:100%;height:auto;display:block;max-height:300px}
-nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.flow3{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.flow3 span{background:var(--pan2);border-radius:999px;padding:6px 14px;font-size:15px}
+.flow3 b{color:var(--chili);margin-right:4px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}
 nav.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--pan2);border-radius:999px;padding:8px 14px;font-size:15px}
-@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hero svg{max-height:200px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.hero svg{max-height:210px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="band hero">
  <div class="wrap">
@@ -58,12 +62,12 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--pa
    <div>
     <span class="tag">川魚堂 藥膳火鍋｜AI 小編提案</span>
     <h1>酒酒小編室</h1>
-    <p class="lede">川魚堂的 Threads 由店貓酒酒當小編。老闆上傳手機拍的照片，AI 照著酒酒的真實個性寫稿、接這週的梗、做公關體檢，並記住拍過什麼、避免重複。</p>
+    <p class="lede">川魚堂的 Threads 由店貓酒酒當小編。上傳手機拍的照片，AI 照著酒酒的真實個性寫稿、接這週的梗、做公關體檢，還會記住拍過什麼。</p>
     <div class="facts">
-     <div><b>存在手機</b><span>人設和紀錄不用登入</span></div>
+     <div><b>3 步驟</b><span>複製、貼上、套用</span></div>
      <div><b>上傳即寫</b><span>不用把照片打成文字</span></div>
      <div><b>0 張</b><span>AI 生成的照片</span></div>
-     <div><b>約 US$20</b><span>每月 AI 訂閱（未稅）</span></div>
+     <div><b>存在手機</b><span>不用登入</span></div>
     </div>
    </div>
    <svg viewBox="0 0 420 300" role="img" aria-label="插畫：一隻貓趴在吧台上，旁邊是一鍋冒熱氣的個人火鍋">
@@ -89,39 +93,36 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--pa
     <path d="M42 162l-3-18 14 10z" fill="#e7a6a0"/><path d="M90 154l12-14 2 20z" fill="#e7a6a0"/>
     <path d="M52 190q8 6 16 0M78 190q8 6 16 0" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/>
     <path d="M70 202l-4 4h8z" fill="#e7a6a0"/>
-    <text x="70" y="276" fill="#c9b2a4" font-size="15" text-anchor="middle" font-family="Noto Sans TC,sans-serif">酒酒（示意）</text>
+    <path d="M30 204h-18M30 210h-16M108 204h18M108 210h16" stroke="#8c8a96" stroke-width="2"/>
+    <text x="70" y="276" fill="#c9b2a4" font-size="15" text-anchor="middle" font-family="Noto Sans TC,sans-serif">酒酒</text>
+    <text x="290" y="276" fill="#c9b2a4" font-size="15" text-anchor="middle" font-family="Noto Sans TC,sans-serif">今日限量 20 鍋</text>
    </svg>
   </div>
+  <div class="flow3"><span><b>1</b>複製提示詞</span><span><b>2</b>貼到 Claude App</span><span><b>3</b>回覆貼回來</span></div>
   <nav class="scroll" aria-label="頁內導覽">
-   <a href="#desk">寫稿台</a><a href="#shots">這週拍什麼</a><a href="#log">配圖紀錄</a><a href="#radar">梗雷達</a><a href="#persona">酒酒人設</a><a href="#cost">流程與花費</a><a href="#src">資料來源</a>
+   <a href="#desk">寫稿</a><a href="#shots">拍什麼</a><a href="#log">紀錄</a><a href="#radar">梗雷達</a><a href="#persona">人設</a>
   </nav>
-  <div class="note" id="status"><b>手機檔案版怎麼用：</b>人設、配圖紀錄都存在這支手機的瀏覽器裡。要 AI 幫忙時，按「複製提示詞」，貼到 Claude App 送出（寫稿時把同一張照片一起傳），再把 Claude 的回覆整段複製，貼回這裡。記得偶爾按「備份資料」。</div>
-  <div id="promptWrap" hidden><label for="promptBox">提示詞（如果沒有自動複製，請全選後手動複製）</label><textarea id="promptBox" rows="5" readonly></textarea></div>
+  <div id="promptWrap" hidden><label for="promptBox">沒有自動複製，請全選後手動複製</label><textarea id="promptBox" rows="4" readonly></textarea></div>
  </div>
 </header>
 
 <style>
 .desk{background:var(--pan)}
-.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:16px}
-.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:16px;min-height:150px;padding:14px;cursor:pointer;background:var(--bg)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.drop{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:16px;min-height:120px;padding:14px;cursor:pointer;background:var(--bg)}
 .drop.has{padding:0;border-style:solid;overflow:hidden}
-.drop img{width:100%;display:block;max-height:340px;object-fit:cover}
+.drop img{width:100%;display:block;max-height:320px;object-fit:cover}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
-.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin-top:12px}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.phone{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 20px 50px #0008}
-.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.av{width:44px;height:44px;border-radius:50%;background:#2c2b33;display:grid;place-items:center;flex:none}
+.phone{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:16px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .tabs button{min-height:36px;padding:4px 14px;font-size:14px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-#draft{min-height:170px;line-height:1.7}
+#draft{min-height:160px;line-height:1.7}
 #composed{width:100%;border-radius:14px;display:block;margin-top:10px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .count{font-size:13px;color:var(--mute);margin-left:auto}
-.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-.checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;background:var(--pan2);border-radius:12px;padding:10px 12px;font-size:15px}
-.dot{width:14px;height:14px;border-radius:50%;margin-top:5px}
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;background:var(--pan2);border-radius:10px;padding:8px 12px;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:6px}
 .ok{background:var(--herb)}.warn{background:var(--gold)}.bad{background:var(--chili)}
 .checks small{display:block;color:var(--mute);font-size:13px}
 .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -130,88 +131,78 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--pa
 </style>
 <section class="band desk" id="desk">
  <div class="wrap">
-  <h2>寫稿台：上傳照片，酒酒寫三版</h2>
-  <p class="lede">選照片和梗之後，按 1 複製提示詞，貼到 Claude App 並附上同一張照片；再把回覆貼到 2，按 3 套用。右邊會出現三版草稿、照片上的字和體檢。</p>
-  <div class="note" id="personaWarn" hidden>酒酒的人設還沒填，現在用預設口吻。到「酒酒人設」填好真實個性，寫出來會更像酒酒。</div>
+  <h2>寫稿</h2>
+  <div class="note" id="personaWarn" hidden>還沒設定人設，先用預設口吻。<a href="#persona">去設定</a></div>
   <div class="dgrid">
    <form id="f">
-    <label for="pic">今天的照片</label>
     <label class="drop" id="drop" for="pic" style="font-weight:400;margin:0">
-     <span id="dropText">點這裡選照片，或把照片拖進來<br><span class="small">手機可以直接從相簿選</span></span>
+     <span id="dropText">點這裡選照片</span>
      <input id="pic" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
     </label>
-    <div class="or">沒有照片，或 AI 看不到照片時</div>
-    <label for="shot">用一句話描述</label>
-    <textarea id="shot" rows="2" placeholder="例如：麻辣湯底剛開蓋，酒酒趴在吧台盯著看"></textarea>
-    <label for="meme">要接哪個梗</label>
+    <label for="shot">照片描述（選填）</label>
+    <input id="shot" type="text" placeholder="例：麻辣開蓋，酒酒在旁邊看">
+    <label for="meme">接哪個梗</label>
     <select id="meme"></select>
-    <p class="small" id="memeNote"></p>
-    <label id="goalL">這篇的目的</label>
+    <p class="small" id="memeNote" style="margin-top:6px"></p>
+    <label id="goalL">目的</label>
     <div class="chips" id="goal" role="group" aria-labelledby="goalL"></div>
-    <label for="left">今天每種湯底還剩幾鍋（選填）</label>
-    <input id="left" type="number" min="0" max="20" inputmode="numeric" placeholder="例如 12">
-    <div class="row" style="margin-top:18px"><button type="submit" class="pri" id="go">1. 複製寫稿提示詞</button></div>
-    <p class="small" id="mode">複製後打開 Claude App，貼上並附上同一張照片送出。</p>
-    <label for="reply">2. 把 Claude 的回覆整段貼在這裡</label>
-    <textarea id="reply" rows="4" placeholder="貼上 Claude 的回覆（有大括號 { } 的那一段）"></textarea>
-    <div class="row"><button type="button" id="apply">3. 套用到右邊</button></div>
-    <p class="small" id="applyMsg"></p>
+    <label for="left">今天剩幾鍋（選填）</label>
+    <input id="left" type="number" min="0" max="20" inputmode="numeric">
+    <div class="row" style="margin-top:16px"><button type="submit" class="pri" id="go">1. 複製提示詞</button></div>
+    <p class="small" id="mode"></p>
+    <label for="reply">2. 貼上 Claude 的回覆</label>
+    <textarea id="reply" rows="3"></textarea>
+    <div class="row"><button type="button" id="apply">3. 套用</button><span class="small" id="applyMsg"></span></div>
    </form>
    <div class="phone" aria-live="polite">
-    <div class="who">
-     <div class="av"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 26c0-8 4-14 10-14s10 6 10 14z" fill="#45444f"/><circle cx="15" cy="12" r="8" fill="#45444f"/><path d="M8 8l-1-7 6 4zM22 8l1-7-6 4z" fill="#45444f"/><path d="M11 12q1.5 1.5 3 0M16 12q1.5 1.5 3 0" stroke="#f2c14e" stroke-width="1.4" fill="none"/></svg></div>
-     <div><b>川魚堂｜酒酒小編</b><br><span class="small">由店貓酒酒（和老闆）經營</span></div>
-    </div>
     <div class="tabs" id="tabs" role="tablist"></div>
-    <label for="draft" style="margin-top:0">貼文文字（可以直接改）</label>
+    <label for="draft" style="margin-top:0">貼文</label>
     <textarea id="draft" rows="6"></textarea>
-    <label for="overlay">照片上的字（可以改，留空就不加）</label>
+    <label for="overlay">照片上的字</label>
     <input id="overlay" type="text">
-    <img id="composed" alt="加上文字後的照片預覽" hidden>
+    <img id="composed" alt="加字後的照片" hidden>
     <div class="row">
      <button type="button" id="copy">複製文字</button>
-     <button type="button" id="dl" hidden>存下加字的照片</button>
-     <button type="button" id="save" class="pri" hidden>確定用這版，存進紀錄</button>
+     <button type="button" id="dl" hidden>存照片</button>
+     <button type="button" id="save" class="pri" hidden>存進紀錄</button>
      <span class="count" id="count"></span>
     </div>
     <p class="small" id="saveMsg"></p>
     <div id="aiInfo"></div>
-    <h3 style="margin-top:16px;font-size:18px">發文前體檢</h3>
-    <ul class="checks" id="checks"></ul>
-    <p class="small" style="margin-top:8px">體檢是提醒，不是法律意見；個案是否違規以主管機關認定為準。</p>
+    <ul class="checks" id="checks" aria-label="發文前體檢"></ul>
    </div>
   </div>
  </div>
 </section>
 
 <style>
-.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(16px,3vw,40px);margin-top:16px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(16px,3vw,40px)}
 .slist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.slist button{width:100%;text-align:left;border-radius:14px;background:var(--pan);padding:12px 14px;display:block}
+.slist button{width:100%;text-align:left;border-radius:14px;background:var(--pan);padding:10px 14px;display:block}
 .slist b{display:block}
 .slist span{font-size:14px;color:var(--mute)}
 .bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:15px}
+.bar{display:grid;grid-template-columns:6em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:15px}
 .bar i{display:block;height:12px;border-radius:99px;background:var(--gold)}
 .bar.hot i{background:var(--chili)}
 @media(max-width:860px){.sgrid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="shots">
  <div class="wrap">
-  <h2>這週拍什麼：點一下就帶進寫稿台</h2>
-  <p class="lede">梗雷達每週更新時，會一起產生拍攝清單。右邊統計最近 14 天拍過的主題；同一個主題拍太多次會變紅，AI 也會避開。</p>
+  <h2>這週拍什麼</h2>
   <div class="sgrid">
    <div>
     <ul class="slist" id="shotList"></ul>
-    <div class="row"><button type="button" id="moreShots">複製「找拍攝點子」提示詞</button></div>
-    <label for="shotReply">把 Claude 的回覆貼在這裡</label>
-    <textarea id="shotReply" rows="3" placeholder="貼上 Claude 回覆的清單（有中括號 [ ] 的那一段）"></textarea>
-    <div class="row"><button type="button" id="shotApply">加進拍攝清單</button></div>
-    <p class="small" id="shotMsg"></p>
+    <details style="margin-top:12px"><summary>想要更多點子</summary>
+     <div class="row"><button type="button" id="moreShots">複製提示詞</button></div>
+     <label for="shotReply">貼上 Claude 的回覆</label>
+     <textarea id="shotReply" rows="2"></textarea>
+     <div class="row"><button type="button" id="shotApply">加進清單</button><span class="small" id="shotMsg"></span></div>
+    </details>
    </div>
    <div>
-    <h3>最近 14 天拍過的主題</h3>
-    <div class="bars" id="tagBars" style="margin-top:12px"></div>
+    <h3 style="margin-bottom:10px">最近 14 天拍過</h3>
+    <div class="bars" id="tagBars"></div>
    </div>
   </div>
  </div>
@@ -219,168 +210,141 @@ nav.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--pa
 
 <style>
 .log{background:var(--pan)}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
 .post{background:var(--bg);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .post img,.post .noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--pan2)}
 .post .noimg{display:grid;place-items:center;color:var(--mute);font-size:14px}
 .post div{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.post p{font-size:14px;margin:0;white-space:pre-line;max-height:6.5em;overflow:hidden}
+.post p{font-size:14px;margin:0;white-space:pre-line;max-height:4.8em;overflow:hidden}
 .post button{min-height:36px;font-size:14px;padding:4px 12px;align-self:flex-start;margin-top:auto}
-.empty{background:var(--bg);border-radius:14px;padding:22px;color:var(--mute)}
 </style>
 <section class="band log" id="log">
  <div class="wrap">
-  <h2>配圖紀錄：發過什麼一目了然</h2>
-  <p class="lede">在寫稿台按「存進紀錄」就會留下縮圖、主題標籤和文字。寫稿提示詞會自動帶入最近 10 篇，避免一直發同一種畫面。</p>
-  <div class="row"><button type="button" id="backup">備份資料</button><label class="small" style="margin:0;display:inline-flex;align-items:center;gap:8px;font-weight:400"><button type="button" id="restoreBtn">還原備份</button><input id="restore" type="file" accept="application/json,.json" hidden></label><span class="small" id="bkMsg"></span></div>
+  <h2>發文紀錄</h2>
   <div class="lgrid" id="logList"></div>
+  <div class="row" style="margin-top:14px"><button type="button" id="backup">備份</button><button type="button" id="restoreBtn">還原</button><input id="restore" type="file" accept="application/json,.json" hidden><span class="small" id="bkMsg"></span></div>
  </div>
 </section>
 
 <style>
-.radar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
-.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.radar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .card h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .light{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;color:var(--bg);flex:none}
 .card p{font-size:15px;margin:0}
 .card .m{color:var(--mute)}
-.fresh{height:8px;background:var(--pan2);border-radius:99px;overflow:hidden;margin-top:auto}
+.fresh{height:6px;background:var(--pan2);border-radius:99px;overflow:hidden;margin-top:auto}
 .fresh i{display:block;height:100%;background:var(--gold)}
 .card small{color:var(--mute);font-size:13px}
 .card button{min-height:36px;font-size:14px;padding:4px 12px;align-self:flex-start}
-.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:end;margin-top:20px;background:var(--pan);border-radius:16px;padding:16px}
-.add label{margin-top:0}
-@media(max-width:760px){.add{grid-template-columns:1fr}}
+.box{background:var(--pan);border-radius:16px;padding:14px;margin-top:14px}
+.addg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 7em auto;gap:10px;align-items:end}
+.addg label{margin-top:0}
+@media(max-width:760px){.addg{grid-template-columns:1fr}}
 </style>
 <section class="band" id="radar">
  <div class="wrap">
-  <h2>梗雷達：這週能接的梗，和絕對不碰的梗</h2>
-  <p class="lede">綠燈可以接，黃燈要看寫法，紅燈不碰。檔案版不會自己上網：每週按一次「複製查梗提示詞」，貼給 Claude（要開啟網頁搜尋），再把回覆貼回來，就會換成新的一週。</p>
+  <h2>梗雷達</h2>
   <p class="small" id="radarMeta"></p>
   <div class="radar" id="radarList"></div>
-  <div class="add" style="grid-template-columns:1fr">
-   <div><h3>更新這週的梗雷達</h3><p class="small" style="margin:4px 0 0">建議每週日晚上做一次，約 2 分鐘。</p></div>
-   <div class="row" style="margin:0"><button type="button" id="radarCopy" class="pri">複製查梗提示詞</button></div>
-   <div><label for="radarReply">把 Claude 的回覆貼在這裡</label><textarea id="radarReply" rows="3" placeholder="貼上 Claude 回覆（有大括號 { } 的那一段）"></textarea></div>
-   <div class="row" style="margin:0"><button type="button" id="radarApply">換成新的梗雷達</button></div>
-  </div>
-  <form class="add" id="addMeme" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) auto">
-   <div><label for="mName">自己加一個梗</label><input id="mName" type="text" placeholder="梗的名稱" required></div>
-   <div><label for="mWhat">它在講什麼、怎麼接</label><input id="mWhat" type="text" placeholder="一兩句話" required></div>
-   <div><label for="mLight">燈號</label><select id="mLight"><option>綠燈</option><option>黃燈</option><option>紅燈</option></select></div>
-   <button type="submit" id="mGo">加入</button>
-  </form>
+  <details class="box"><summary>更新這週的梗（每週日一次）</summary>
+   <div class="row"><button type="button" id="radarCopy" class="pri">複製提示詞</button></div>
+   <label for="radarReply">貼上 Claude 的回覆</label>
+   <textarea id="radarReply" rows="2"></textarea>
+   <div class="row"><button type="button" id="radarApply">更新</button></div>
+  </details>
+  <details class="box"><summary>自己加一個梗</summary>
+   <form class="addg" id="addMeme" style="margin-top:10px">
+    <div><label for="mName">名稱</label><input id="mName" type="text" required></div>
+    <div><label for="mWhat">內容</label><input id="mWhat" type="text" required></div>
+    <div><label for="mLight">燈號</label><select id="mLight"><option>綠燈</option><option>黃燈</option><option>紅燈</option></select></div>
+    <button type="submit" id="mGo">加入</button>
+   </form>
+  </details>
   <p class="small" id="addMsg"></p>
  </div>
 </section>
 
 <style>
 .persona{background:var(--pan)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:16px}
-.pbox{background:var(--bg);border-radius:16px;padding:18px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.pbox{background:var(--bg);border-radius:16px;padding:16px}
 .modes{display:grid;gap:8px}
-.modes label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;background:var(--pan2);border-radius:12px;padding:12px;cursor:pointer}
-.modes input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--chili)}
-.modes b{display:block}
+.modes label{display:flex;gap:10px;align-items:center;font-weight:400;margin:0;background:var(--pan2);border-radius:12px;padding:12px;cursor:pointer}
+.modes input{width:20px;height:20px;flex:none;accent-color:var(--chili)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-#guide{min-height:150px}
+#guide{min-height:120px}
 @media(max-width:860px){.pgrid{grid-template-columns:1fr}}
 </style>
 <section class="band persona" id="persona">
  <div class="wrap">
-  <h2>酒酒人設：用真實個性當口吻</h2>
-  <p class="lede">讓人喜歡上酒酒、想去店裡看看，靠的是牠真的個性。先回答左邊幾題，再請 AI 整理成「口吻說明」；之後每篇貼文都照這份說明寫。說明也可以自己改。</p>
+  <h2>酒酒人設</h2>
   <div class="pgrid">
    <div class="pbox">
-    <h3>酒酒的真實個性（老闆填）</h3>
+    <h3>酒酒的真實個性</h3>
     <div id="qs"></div>
    </div>
    <div class="pbox">
-    <h3>說話方式</h3>
+    <h3 style="margin-bottom:10px">說話方式</h3>
     <div class="modes" role="radiogroup" aria-label="說話方式">
-     <label><input type="radio" name="mode" value="talk" checked><span><b>正常說話</b><span class="small">酒酒用短句講話，像在吧台碎念。</span></span></label>
-     <label><input type="radio" name="mode" value="meow"><span><b>只會說「喵」</b><span class="small">貼文只寫喵，真心話寫在照片上。借鏡華元蚵仔煎洋芋片小編「被老闆規定只能說一句話」的反差。</span></span></label>
+     <label><input type="radio" name="mode" value="talk" checked><span><b>正常說話</b>　<span class="small">短句碎念</span></span></label>
+     <label><input type="radio" name="mode" value="meow"><span><b>只會說喵</b>　<span class="small">真心話寫在照片上</span></span></label>
     </div>
     <div class="two">
-     <div><label for="selfName">酒酒怎麼稱呼自己</label><input id="selfName" type="text" placeholder="我"></div>
-     <div><label for="bossName">怎麼稱呼老闆</label><input id="bossName" type="text" placeholder="老闆"></div>
+     <div><label for="selfName">自稱</label><input id="selfName" type="text" placeholder="我"></div>
+     <div><label for="bossName">叫老闆</label><input id="bossName" type="text" placeholder="老闆"></div>
     </div>
-    <label for="ban">另外不想出現的話題或字（選填）</label>
-    <input id="ban" type="text" placeholder="例如：不要提到減肥">
+    <label for="ban">不想提的話題（選填）</label>
+    <input id="ban" type="text">
     <div class="row"><button type="button" id="mkGuide">複製「整理口吻」提示詞</button></div>
-    <label for="guide">口吻說明（把 Claude 整理好的內容貼在這裡，寫稿時會照這份）</label>
-    <textarea id="guide" rows="7" placeholder="按上面的按鈕產生，或自己寫"></textarea>
-    <div class="row"><button type="button" class="pri" id="savePersona">儲存人設</button><span class="small" id="pMsg"></span></div>
-    <p class="small" style="margin-top:10px">不管怎麼設定，酒酒都不寫療效、不碰政治和社會事件、不評論別家店、不編造店的故事。</p>
+    <label for="guide">口吻說明（貼上 Claude 的回覆）</label>
+    <textarea id="guide" rows="5"></textarea>
+    <div class="row"><button type="button" class="pri" id="savePersona">儲存</button><span class="small" id="pMsg"></span></div>
    </div>
   </div>
  </div>
 </section>
 
 <style>
-.steps{display:grid;gap:10px;margin-top:16px}
-.step{display:grid;grid-template-columns:170px minmax(0,1fr) 90px;gap:14px;align-items:center;background:var(--pan);border-radius:14px;padding:14px 16px}
-.step .b{height:10px;background:var(--pan2);border-radius:99px;overflow:hidden}
+.about{background:var(--bg);border-top:1px solid var(--line)}
+.about summary{font-size:16px;color:var(--ink);font-weight:700}
+.steps{display:grid;gap:8px;margin-top:14px}
+.step{display:grid;grid-template-columns:150px minmax(0,1fr) 80px;gap:12px;align-items:center;background:var(--pan);border-radius:12px;padding:12px 14px;font-size:15px}
+.step .b{height:8px;background:var(--pan2);border-radius:99px;overflow:hidden}
 .step .b i{display:block;height:100%;background:var(--chili)}
-.step .t{text-align:right;font-weight:900;font-size:18px}
-.step p{margin:4px 0 0;font-size:15px;color:var(--mute)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(16px,3vw,40px);margin-top:34px;align-items:start}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:500}
+.step .t{text-align:right;font-weight:900}
+.step p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
 td:last-child{font-weight:700;white-space:nowrap}
-.big{font-size:clamp(40px,6vw,60px);font-weight:900;line-height:1}
-.why2{background:var(--pan);border-radius:16px;padding:18px}
-.why2 p{font-size:15px}
-@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr) 80px}.step .b{grid-column:1/-1;order:3}}
-@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-weight:400}}
+.about ol{padding-left:1.3em;font-size:14px;color:var(--mute)}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr) 70px}.step .b{grid-column:1/-1;order:3}}
 </style>
-<section class="band" id="cost">
+<footer class="band about" id="about">
  <div class="wrap">
-  <h2>老闆的一週：拍照照舊，寫稿約 10 分鐘</h2>
-  <p class="lede">不用學程式，也不用多裝 App。下面的時間是設計目標。</p>
-  <div class="steps" id="steps"></div>
-  <div class="cgrid">
-   <table class="stack">
+  <details>
+   <summary>關於這個提案（流程、花費、資料來源）</summary>
+   <div class="steps" id="steps"></div>
+   <table>
     <thead><tr><th>項目</th><th>用什麼</th><th>每月</th></tr></thead>
     <tbody>
-     <tr><td data-l="項目">AI 寫稿、看照片、體檢、每週查梗</td><td data-l="用什麼">Claude App；免費版也能用，常用建議 Pro</td><td data-l="每月">0–US$20（未稅）</td></tr>
-     <tr><td data-l="項目">Threads 排程</td><td data-l="用什麼">Threads 內建排程，最遠 75 天後</td><td data-l="每月">免費</td></tr>
-     <tr><td data-l="項目">FB、IG 排程</td><td data-l="用什麼">Meta Business Suite</td><td data-l="每月">免費</td></tr>
-     <tr><td data-l="項目">照片、短影片</td><td data-l="用什麼">老闆的手機，營業時順手拍</td><td data-l="每月">0</td></tr>
+     <tr><td>AI 寫稿、查梗</td><td>Claude App（常用建議 Pro）</td><td>0–US$20</td></tr>
+     <tr><td>Threads 排程</td><td>內建排程</td><td>免費</td></tr>
+     <tr><td>FB、IG 排程</td><td>Meta Business Suite</td><td>免費</td></tr>
+     <tr><td>照片</td><td>老闆的手機</td><td>0</td></tr>
     </tbody>
    </table>
-   <div class="why2">
-    <div class="big">0–US$20</div>
-    <p class="small" style="margin-top:6px">合計，未稅；實際價格依地區而定。</p>
-    <p style="margin-top:12px"><b>照片為什麼不用 AI：</b>2026 年 Bentley-Gallup 調查中，美國人對企業用 AI 做廣告整體偏負面，年輕人最反感；但 AI 只用來發想、打草稿並揭露時，約四分之三的人可以接受。</p>
-    <p><b>為什麼押 Threads：</b>王宏恩團隊的民調指出，台灣已有過半民眾在用 Threads。</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<style>
-.src{font-size:14px;color:var(--mute);background:var(--pan)}
-.src ol{padding-left:1.3em;margin:8px 0 0}
-.src li{margin-bottom:6px}
-</style>
-<footer class="band src" id="src">
- <div class="wrap">
-  <h2 style="font-size:22px;color:var(--ink)">資料來源</h2>
-  <ol>
-   <li><a href="https://www.nownews.com/news/6900436">NOWnews：華元小編 Threads 紅什麼？一句蚵仔煎洋芋片圈粉（2026.12）</a></li>
-   <li><a href="https://news.cts.com.tw/cts/life/202611/202611093099058.html">華視：「蚵仔煎」解封 11 天又被禁言（2026.11）</a></li>
-   <li><a href="https://udn.com/news/story/120912/9937046">聯合新聞網：屋簷「小被被」撐過 1000 天（2026.12）</a></li>
-   <li><a href="https://blog.mylifenote.ai/zh-hant/winter-solstice-zh-hant/">2026 冬至時間（引中央氣象署資料）</a></li>
-   <li><a href="https://laws.gov.taipei/Law/Interpretation/RelatedLaw/FE368814">《食品安全衛生管理法》第 28 條</a>；<a href="https://www.fda.gov.tw/tc/csmnewsContent.aspx?id=t624141&mid=267">食藥署轉載：食品廣告宣稱醫療效能開罰（2026.02）</a></li>
-   <li><a href="https://news.gallup.com/poll/713222/americans-aren-sold-businesses-using-ai-advertising.aspx">Gallup：Americans Aren't Sold on Businesses Using AI in Advertising（2026）</a></li>
-   <li><a href="https://www.mirrormedia.mg/external/dailycolumn_82876">鏡週刊轉載王宏恩：Threads 的議題設定能力（2026.09）</a></li>
-   <li><a href="https://www.socialmediatoday.com/news/threads-launches-post-scheduling/738155/">Social Media Today：Threads 內建排程</a>；<a href="https://www.macrumors.com/2025/01/24/threads-now-lets-you-schedule-posts">MacRumors：最遠 75 天</a>；<a href="https://udn.com/news/story/6811/9570736">聯合新聞網：每篇上限 500 字</a></li>
-   <li><a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan">Claude 說明中心：Pro 方案月費</a></li>
-  </ol>
-  <p style="margin-top:12px">這是「酒酒小編室」的手機檔案版，資料只存在這支手機的瀏覽器；清除瀏覽資料前請先備份。店家資料取自比賽題目提供的川魚堂背景與訪談摘要。範例稿與離線版梗雷達為示範內容；每週更新的梗雷達各自附上來源連結。</p>
+   <p class="small" style="margin-top:12px">為什麼是真貓真照片：調查顯示年輕人對 AI 生成的廣告最反感，但能接受 AI 幫忙打草稿。為什麼押 Threads：台灣已有過半民眾在用。資料只存在這支手機的瀏覽器，清除瀏覽資料前請先備份。</p>
+   <ol>
+    <li><a href="https://news.gallup.com/poll/713222/americans-aren-sold-businesses-using-ai-advertising.aspx">Gallup：Americans Aren't Sold on Businesses Using AI in Advertising（2026）</a></li>
+    <li><a href="https://www.mirrormedia.mg/external/dailycolumn_82876">鏡週刊轉載王宏恩：Threads 的議題設定能力（2026.09）</a></li>
+    <li><a href="https://laws.gov.taipei/Law/Interpretation/RelatedLaw/FE368814">《食品安全衛生管理法》第 28 條</a></li>
+    <li><a href="https://www.nownews.com/news/6900436">NOWnews：華元蚵仔煎洋芋片小編（2026.12）</a></li>
+    <li><a href="https://www.socialmediatoday.com/news/threads-launches-post-scheduling/738155/">Social Media Today：Threads 內建排程</a></li>
+    <li><a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan">Claude 說明中心：Pro 方案月費</a></li>
+   </ol>
+  </details>
  </div>
 </footer>
 
@@ -404,12 +368,12 @@ const RED=SNAPSHOT.items.filter(m=>m.light==='紅燈');
 const DEMO={"quilt":{"drafts":["被被撐了 1000 天，我只想說：我懂。\n我在吧台守了不知道幾天，每天看老闆熬湯、開蓋、再熬。\n今天麻辣一樣只有 20 鍋，賣完我就去睡。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","酒酒巡吧台 Day 1。\n今日狀況：老闆開蓋，蒸氣很大，我退了三步。\n三種湯底各 20 鍋，明天繼續回報。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","恭喜被被 1000 天。\n老闆的湯底是跟退休老師傅學的，每天熬，也熬了很久。\n我沒算天數，我只負責聞。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休"],"overlays":["堅持的我們都有在看","Day 1：蒸氣 1，酒酒 0","我只負責聞"],"tags":["開蓋","酒酒"]},"chips":{"drafts":["喵。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","喵喵。\n（老闆說我只能說喵）\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","喵～\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休"],"overlays":["老闆說我只能說喵。但麻辣今天只剩 8 鍋，我覺得你們應該知道","我不能說話，但我可以趴在最好吃的那鍋旁邊","我沒有說好吃，是我的眼睛說的"],"tags":["酒酒","吧台"]},"solstice":{"drafts":["冬至是一年裡夜晚最長的一天。\n剛好，我們也是開到凌晨一點的店。\n12/22 晚上，藥膳、蒙古奶香、不用牛油的麻辣，各 20 鍋。\n隔天 12/23 週三，老闆休息，我也休息。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","老闆問我冬至要吃湯圓還是吃鍋。\n我說我是貓，我只吃罐罐。\n你們可以吃鍋，12/22 照常開到凌晨一點。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","冬至提醒：\n12/22（二）照常 17:00 開到 1:00\n12/23（三）公休\n三種湯底各限量 20 鍋，晚來的我只能用眼神安慰你。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休"],"overlays":["一年最長的夜，開到凌晨一點","我只吃罐罐，你們吃鍋","12/23 公休，我也休"],"tags":["三鍋並排","節慶"]},"cold":{"drafts":["今天冷到我把自己捲成一顆湯圓。\n老闆說這種天氣，麻辣會比平常早賣完。\n我沒意見，我只負責顧吧台。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","低溫特報。\n吧台最暖的位置被我佔了，你們坐旁邊。\n一個人吃也沒關係，我們都是個人鍋。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休","外面好冷，店裡有三鍋熱湯跟一隻貓。\n藥膳湯裡有當歸和紅棗，老闆每天自己熬。\n📍秀朗橋站 2 號出口走 4 分鐘｜17:00–01:00，週三公休"],"overlays":["今日狀態：湯圓","最暖的位置是我的","三鍋熱湯＋一隻貓"],"tags":["酒酒睡覺","冷天"]}};
 const DEFAULT_GUIDE='酒酒自稱「我」，叫老闆「老闆」。短句、有點懶、對老闆小嫌棄但很守吧台。一篇只講一件事，像在吧台碎念。';
 const QUESTIONS=[
- ['q1','酒酒平常最愛待在店裡哪裡？','例如：吧台最角落、收銀機旁邊'],
- ['q2','客人來的時候，酒酒會怎樣？','例如：假裝沒看到，但會偷偷靠近吃麻辣鍋的人'],
- ['q3','酒酒最愛和最討厭的東西？','例如：愛紙箱，討厭吸塵器'],
- ['q4','有什麼怪習慣或招牌動作？','例如：只喝水龍頭的水、睡覺會翻肚'],
- ['q5','酒酒跟老闆的關係像什麼？','例如：嘴上嫌棄，下班一定跟著走'],
- ['q6','酒酒是怎麼來到店裡的？名字的由來？','真實故事才寫，不知道就留空']];
+ ['q1','酒酒最愛待哪裡？','例：吧台角落'],
+ ['q2','客人來時，酒酒的反應？','例：假裝沒看到'],
+ ['q3','最愛和最討厭的東西？','例：愛紙箱，怕吸塵器'],
+ ['q4','怪習慣或招牌動作？','例：睡覺翻肚'],
+ ['q5','跟老闆的關係？','例：嘴上嫌棄，下班跟著走'],
+ ['q6','怎麼來店裡、名字由來？','不知道就留空']];
 const GOALS=['拉新客','限量倒數','節慶','公休公告','日常'];
 const MED=['治療','治癒','根治','改善','預防','降血壓','降血糖','降血脂','顧肝','護肝','補腎','補血','養血','補氣','補身','排毒','免疫力','抗發炎','消炎','抗癌','防癌','治感冒','壯陽','減肥','瘦身','退火','祛濕','驅寒','補冬','調理體質'];
 const HOT=['選舉','投票','候選人','政黨','國民黨','民進黨','民眾黨','罷免','總統','立委','議員','藍綠','統獨','罹難','死亡','傷亡','車禍','火災','命案'];
@@ -434,7 +398,7 @@ async function copyText(text,btn){
  const box=$('#promptBox');box.value=text;
  let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch(e){}
  if(!ok){try{$('#promptWrap').hidden=false;box.focus();box.select();ok=document.execCommand('copy');}catch(e){}}
- if(ok){$('#promptWrap').hidden=true;if(btn){const o=btn.textContent;btn.textContent='已複製，去貼給 Claude';setTimeout(()=>btn.textContent=o,2000);}}
+ if(ok){$('#promptWrap').hidden=true;if(btn){const o=btn.textContent;btn.textContent='已複製';setTimeout(()=>btn.textContent=o,2000);}}
  else{$('#promptWrap').hidden=false;$('#promptWrap').scrollIntoView({block:'center'});}
 }
 
@@ -442,19 +406,19 @@ async function copyText(text,btn){
 function allMemes(){return [...(radar.items||[]),...mine.map(m=>({...m,mine:true}))];}
 function renderRadar(){
  const up=radar.updatedAt?new Date(radar.updatedAt):null;
- $('#radarMeta').textContent='本週：'+(radar.weekOf||'—')+(up&&!isNaN(up)?'｜上次更新 '+up.toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'')+'｜檔案版請每週按下方「複製查梗提示詞」更新';
+ $('#radarMeta').textContent='本週 '+(radar.weekOf||'—')+(up&&!isNaN(up)?'｜'+up.toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+' 更新':'');
  const list=allMemes();
  $('#radarList').innerHTML=list.map(m=>`<article class="card">
-  <h3><span class="light ${lightCls(m.light)}">${esc(m.light)}</span>${esc(m.name)}${m.mine?'<span class="small">（自己加的）</span>':''}</h3>
-  <p class="m"><b>發生什麼：</b>${esc(m.what)}</p>
-  ${m.use?`<p><b>怎麼接：</b>${esc(m.use)}</p>`:''}
-  ${m.why?`<p class="m"><b>要注意：</b>${esc(m.why)}</p>`:''}
+  <h3><span class="light ${lightCls(m.light)}">${esc(m.light)}</span>${esc(m.name)}</h3>
+  ${m.use?`<p>${esc(m.use)}</p>`:''}
+  ${m.why?`<p class="m">注意：${esc(m.why)}</p>`:''}
+  <details><summary>這是什麼梗</summary><p class="m">${esc(m.what)}${safeUrl(m.source)?` <a href="${esc(safeUrl(m.source))}">來源</a>`:''}</p></details>
   <div class="fresh" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,+m.fresh||0))}%"></i></div>
-  <small>保鮮期：${esc(m.until||'—')}${safeUrl(m.source)?` ｜ <a href="${esc(safeUrl(m.source))}">來源</a>`:''}</small>
+  <small>${esc(m.until||'')}</small>
   ${m.mine?`<button type="button" data-del="${esc(m.id)}">刪除</button>`:''}
  </article>`).join('');
  const sel=$('#meme'),keep=sel.value,first=!sel.dataset.init;sel.dataset.init='1';
- sel.innerHTML='<option value="">不接梗，日常就好</option>'+list.map(m=>`<option value="${esc(m.id)}" ${m.light==='紅燈'?'disabled':''}>${esc(m.name)}（${esc(m.light)}${m.light==='紅燈'?'，不接':''}）</option>`).join('');
+ sel.innerHTML='<option value="">不接梗</option>'+list.map(m=>`<option value="${esc(m.id)}" ${m.light==='紅燈'?'disabled':''}>${esc(m.name)}（${esc(m.light)}${m.light==='紅燈'?'，不接':''}）</option>`).join('');
  const g=list.find(m=>m.light==='綠燈');
  if(first&&g)sel.value=g.id;else if([...sel.options].some(o=>o.value===keep&&!o.disabled))sel.value=keep;
  memeNote();renderShots();
@@ -468,7 +432,7 @@ $('#addMeme').addEventListener('submit',e=>{
  const name=$('#mName').value.trim(),what=$('#mWhat').value.trim();if(!name||!what)return;
  const light=$('#mLight').value;
  mine.push({id:'m'+Date.now(),name,what,light,use:light==='紅燈'?'不接。':'',why:'',until:'自己判斷',fresh:60});
- store('mine',mine);$('#mName').value='';$('#mWhat').value='';$('#addMsg').textContent='已加入。';renderRadar();
+ store('mine',mine);$('#mName').value='';$('#mWhat').value='';$('#addMsg').textContent='已加入';renderRadar();
 });
 $('#radarCopy').addEventListener('click',e=>copyText(`請用網頁搜尋，幫台灣新北中和的小火鍋店「川魚堂 藥膳火鍋」整理這週可以接的網路梗。店家用店貓「酒酒」當 Threads 小編。今天是 ${today()}（台灣時間）。全程用台灣繁體中文。
 
@@ -487,8 +451,8 @@ $('#radarApply').addEventListener('click',()=>{
   const shots=(Array.isArray(v.shots)?v.shots:[]).slice(0,8).map(s=>({title:String(s.title||''),how:String(s.how||'')}));
   radar={weekOf:String(v.weekOf||today()),updatedAt:new Date().toISOString(),items:[...items,...RED],shots:shots.length?shots:radar.shots};
   store('radar',radar);extraShots=[];store('shots',extraShots);
-  $('#radarReply').value='';$('#addMsg').textContent='梗雷達已更新：'+items.length+' 個新梗。';renderRadar();
- }catch(err){$('#addMsg').textContent='讀不懂貼上的內容。請確認有貼到 Claude 回覆裡大括號 { } 的那一整段。';}
+  $('#radarReply').value='';$('#addMsg').textContent='已更新 '+items.length+' 個梗';renderRadar();
+ }catch(err){$('#addMsg').textContent='讀不懂，請貼 Claude 回覆裡 { } 的整段';}
 });
 
 /* ---------- persona ---------- */
@@ -516,17 +480,17 @@ ${p.ban?'另外不要提：'+p.ban:''}`;
 const personaEmpty=()=>!persona||(!persona.guide&&!Object.values(persona.answers||{}).some(Boolean));
 $('#mkGuide').addEventListener('click',e=>{
  const p=readPersona();
- if(!Object.values(p.answers).some(Boolean)){$('#pMsg').textContent='先回答左邊至少一題。';return;}
+ if(!Object.values(p.answers).some(Boolean)){$('#pMsg').textContent='先回答至少一題';return;}
  copyText(`把下面老闆描述的店貓「酒酒」真實個性，整理成一份給社群小編照著寫的「口吻說明」，台灣繁體中文，150 字內，條列 4–6 點：個性、說話節奏、常用的句型、和老闆與客人的互動方式、一句代表台詞。只根據老闆提供的內容，不要捏造沒提到的習慣。
 說話方式：${p.mode==='meow'?'只會說「喵」，真心話寫在照片上':'正常說話'}
 自稱：${p.selfName||'我'}；稱呼老闆：${p.bossName||'老闆'}
 ${QUESTIONS.map(q=>p.answers[q[0]]?q[1]+' '+p.answers[q[0]]:'').filter(Boolean).join('\n')}
 只回口吻說明本文。`,e.currentTarget);
- $('#pMsg').textContent='貼給 Claude 後，把回覆貼到下面的「口吻說明」，再按儲存。';
+ $('#pMsg').textContent='回覆貼到下面，再按儲存';
 });
 $('#savePersona').addEventListener('click',()=>{
  persona={...readPersona(),updatedAt:Date.now()};
- $('#pMsg').textContent=store('persona',persona)?'已儲存在這支手機，之後的提示詞都會照這份人設。':'儲存失敗：瀏覽器不允許存資料（可能是無痕模式）。';
+ $('#pMsg').textContent=store('persona',persona)?'已儲存':'儲存失敗（無痕模式不能存）';
  $('#personaWarn').hidden=!personaEmpty();if(!res||res.demo)demo();
 });
 
@@ -579,7 +543,7 @@ $('#dl').addEventListener('click',async()=>{
  const name='jiujiu-'+today()+'.jpg',file=new File([composedBlob],name,{type:'image/jpeg'});
  try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return;}}catch(e){if(e?.name==='AbortError')return;}
  const a=document.createElement('a');a.href=URL.createObjectURL(composedBlob);a.download=name;document.body.append(a);a.click();a.remove();
- $('#saveMsg').textContent='如果沒有跳出下載，請長按上面的預覽圖儲存。';
+ $('#saveMsg').textContent='沒反應的話，長按預覽圖儲存';
 });
 
 /* ---------- checks ---------- */
@@ -588,30 +552,30 @@ function recentTags(days){const now=Date.now(),cnt={};for(const p of posts)if(no
 function check(){
  const t=$('#draft').value+'\n'+$('#overlay').value,list=[];
  const med=found(t,MED);
- list.push(med.length?['bad','有療效用語：'+med.join('、'),'食品不得宣稱醫療效能（食安法第 28 條）。改寫成食材和口感，例如「湯裡有當歸、紅棗」。']:['ok','沒有療效用語','藥膳只寫食材和口感。']);
+ list.push(med.length?['bad','療效用語：'+med.join('、'),'違反食安法第 28 條，改寫成食材和口感']:['ok','沒有療效用語','']);
  const hot=found(t,HOT);
- list.push(hot.length?['bad','碰到爭議話題：'+hot.join('、'),'政治、天災、社會案件一律不接。']:['ok','沒有碰政治、天災、社會案件','']);
+ list.push(hot.length?['bad','爭議話題：'+hot.join('、'),'政治、天災、社會案件不接']:['ok','沒有爭議話題','']);
  const c=found(t,CMP);
- list.push(c.length?['warn','有比較或貶低的字：'+c.join('、'),'不提別家店，只講自己。']:['ok','沒有比較或貶低別家','']);
+ list.push(c.length?['warn','比較別家：'+c.join('、'),'只講自己']:['ok','沒有比較別家','']);
  const p=found(t,PPL);
- list.push(p.length?['warn','提到客人：'+p.join('、'),'照片有拍到客人的臉嗎？要先問過本人。']:['ok','沒有提到客人','發文前再看一眼照片有沒有拍到客人的臉。']);
+ list.push(p.length?['warn','提到客人：'+p.join('、'),'拍到客人的臉要先問過']:['ok','沒有提到客人','']);
  const week=recentTags(7),tags=res?.tags||[],dup=tags.filter(x=>week[x]>=2);
  if(res?.repeat)list.push(['warn','配圖可能重複',res.repeat]);
- else if(dup.length)list.push(['warn','這週已經發過：'+dup.join('、'),'換個角度或換主題，粉絲才不會膩。']);
- else list.push(['ok','跟最近 7 天的配圖不重複',tags.length?'主題：'+tags.join('、'):'']);
+ else if(dup.length)list.push(['warn','這週發過：'+dup.join('、'),'換個角度或主題']);
+ else list.push(['ok','配圖沒有重複','']);
  const n=[...$('#draft').value].length,left=$('#left').value,m=t.match(/剩\s*(\d+)\s*鍋/);
- if(n>500)list.push(['bad','超過 500 字','Threads 每篇上限 500 字。']);
- else if(left!==''&&m&&m[1]!==left)list.push(['warn','鍋數對不上：稿子寫剩 '+m[1]+' 鍋，你填的是 '+left+' 鍋','限量數字寫錯，客人會白跑。']);
- else list.push(['ok','字數 '+n+' / 500，數字沒有矛盾','']);
+ if(n>500)list.push(['bad','超過 500 字','Threads 上限 500 字']);
+ else if(left!==''&&m&&m[1]!==left)list.push(['warn','鍋數不符：稿子 '+m[1]+'、實際 '+left,'']);
+ else list.push(['ok','字數、數字沒問題','']);
  $('#checks').innerHTML=list.map(r=>`<li><span class="dot ${r[0]}"></span><div>${esc(r[1])}${r[2]?`<small>${esc(r[2])}</small>`:''}</div></li>`).join('');
- $('#count').textContent=n+' / 500 字';
+ $('#count').textContent=n+'/500';
 }
 
 /* ---------- drafts ---------- */
 function render(){
  $('#tabs').innerHTML=res.drafts.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===cur}">第 ${i+1} 版</button>`).join('');
  $('#draft').value=res.drafts[cur]||'';$('#overlay').value=res.overlays?.[cur]||'';
- $('#aiInfo').innerHTML=(res.desc?`<p class="small"><b>AI 看到的照片：</b>${esc(res.desc)}</p>`:'')+(res.tags?.length?`<div class="tagrow">${res.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'')+(res.tip?`<p class="note"><b>下次可以拍：</b>${esc(res.tip)}</p>`:'')+(res.demo?'<p class="small">（範例稿；貼上 Claude 的回覆後會換成真的）</p>':'');
+ $('#aiInfo').innerHTML=(res.tags?.length?`<div class="tagrow">${res.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'')+(res.tip?`<p class="small">下次拍：${esc(res.tip)}</p>`:'')+(res.demo?'<p class="small">範例稿</p>':'');
  $('#save').hidden=!!res.demo;saved=false;$('#saveMsg').textContent='';
  compose();check();
 }
@@ -642,15 +606,15 @@ ${left!==''?'今天每種湯底還剩 '+left+' 鍋':''}
 ${recent}
 請：(1) 用一句話描述照片內容；(2) 給 1–4 個短主題標籤（例如：開蓋、酒酒睡覺、三鍋並排、吧台、招牌、老闆的手），盡量沿用上面紀錄裡已有的標籤寫法；(3) 如果跟最近的配圖主題或角度太像，在 repeat 說明，否則空字串；(4) 寫 3 篇切入點不同的草稿，每篇配一句要寫在照片上的字（25 字內）；(5) 給一個下次可以拍、和最近紀錄不重複的建議。
 只回一段 JSON，不要其他文字：{"desc":"","tags":[""],"repeat":"","drafts":["","",""],"overlays":["","",""],"tip":""}`,$('#go'));
- $('#mode').textContent=photo?'已複製。到 Claude App 貼上，並記得附上同一張照片。':'已複製。到 Claude App 貼上送出。';
+ $('#mode').textContent=photo?'已複製，貼到 Claude App，附上這張照片':'已複製，貼到 Claude App';
 });
 $('#apply').addEventListener('click',()=>{
  try{
   const v=readJSON($('#reply').value);
   if(!Array.isArray(v.drafts)||!v.drafts.length)throw new Error('no drafts');
   res={drafts:v.drafts.map(String).slice(0,3),overlays:(Array.isArray(v.overlays)?v.overlays:[]).map(String),tags:(Array.isArray(v.tags)?v.tags:[]).map(String).slice(0,4),desc:String(v.desc||$('#shot').value.trim()),repeat:String(v.repeat||''),tip:String(v.tip||''),demo:false};
-  cur=0;render();$('#applyMsg').textContent='已套用，右邊挑一版改一改。';$('#reply').value='';
- }catch(err){$('#applyMsg').textContent='讀不懂貼上的內容。請確認有貼到 Claude 回覆裡大括號 { } 的那一整段。';}
+  cur=0;render();$('#applyMsg').textContent='已套用';$('#reply').value='';
+ }catch(err){$('#applyMsg').textContent='讀不懂，請貼 { } 的整段';}
 });
 
 $('#save').addEventListener('click',async()=>{
@@ -659,18 +623,18 @@ $('#save').addEventListener('click',async()=>{
  if(photo){try{thumb=(await drawTo(420,false)).toDataURL('image/jpeg',.7);}catch(e){}}
  posts.unshift({id:'p'+Date.now(),at:Date.now(),thumb,desc:res.desc||$('#shot').value.trim(),tags:res.tags||[],text:$('#draft').value,overlay:$('#overlay').value,meme:memeNow()?.name||''});
  posts=posts.slice(0,80);
- if(store('posts',posts)){saved=true;$('#saveMsg').textContent='已存進配圖紀錄。';}
- else $('#saveMsg').textContent='手機空間不夠存紀錄，請先備份後刪掉幾篇舊的。';
+ if(store('posts',posts)){saved=true;$('#saveMsg').textContent='已存進紀錄';}
+ else $('#saveMsg').textContent='空間不夠，先備份再刪舊的';
  renderLog();renderShots();check();
 });
 
 /* ---------- shots + log ---------- */
 function renderShots(){
  const s=[...extraShots,...(radar.shots||[])];
- $('#shotList').innerHTML=s.map((x,i)=>`<li><button type="button" data-i="${i}"><b>${esc(x.title)}</b><span>${esc(x.how)}</span></button></li>`).join('')||'<li class="empty">還沒有拍攝清單。</li>';
+ $('#shotList').innerHTML=s.map((x,i)=>`<li><button type="button" data-i="${i}"><b>${esc(x.title)}</b><span>${esc(x.how)}</span></button></li>`).join('')||'<li class="empty">還沒有清單</li>';
  $('#shotList').dataset.items=JSON.stringify(s);
  const cnt=recentTags(14),ent=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8),max=Math.max(1,...ent.map(e=>e[1]));
- $('#tagBars').innerHTML=ent.length?ent.map(([t,n])=>`<div class="bar ${n>=3?'hot':''}"><span>${esc(t)}</span><i style="width:${n/max*100}%"></i><span>${n} 次</span></div>`).join(''):'<p class="empty">還沒有紀錄。存第一篇之後，這裡會統計拍過的主題。</p>';
+ $('#tagBars').innerHTML=ent.length?ent.map(([t,n])=>`<div class="bar ${n>=3?'hot':''}"><span>${esc(t)}</span><i style="width:${n/max*100}%"></i><span>${n} 次</span></div>`).join(''):'<p class="empty">還沒有紀錄</p>';
 }
 $('#shotList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=JSON.parse($('#shotList').dataset.items||'[]')[+b.dataset.i];if(!s)return;$('#shot').value=s.title+'：'+s.how;$('#desk').scrollIntoView({behavior:'smooth'});});
 $('#moreShots').addEventListener('click',e=>{
@@ -680,12 +644,12 @@ ${personaText()}
 最近 14 天拍過的主題與次數：${Object.entries(cnt).map(([t,n])=>t+' '+n+' 次').join('、')||'無'}
 這週的梗：${allMemes().filter(m=>m.light!=='紅燈').map(m=>m.name).join('、')||'無'}
 給 5 個和最近不重複、營業中 1 分鐘內拍得到、不需要客人入鏡的點子。只回一段 JSON 陣列，不要其他文字：[{"title":"10 字內","how":"怎麼拍，30 字內"}]`,e.currentTarget);
- $('#shotMsg').textContent='貼給 Claude 後，把回覆貼到下面。';
+ $('#shotMsg').textContent='回覆貼到下面';
 });
 $('#shotApply').addEventListener('click',()=>{
  try{const v=readJSON($('#shotReply').value);const arr=(Array.isArray(v)?v:v.shots||[]).slice(0,8).map(x=>({title:String(x.title||''),how:String(x.how||'')})).filter(x=>x.title);
-  if(!arr.length)throw 0;extraShots=arr;store('shots',extraShots);renderShots();$('#shotReply').value='';$('#shotMsg').textContent='新的點子放在清單最上面。';}
- catch(err){$('#shotMsg').textContent='讀不懂貼上的內容。請貼 Claude 回覆裡中括號 [ ] 的那一整段。';}
+  if(!arr.length)throw 0;extraShots=arr;store('shots',extraShots);renderShots();$('#shotReply').value='';$('#shotMsg').textContent='已加在最上面';}
+ catch(err){$('#shotMsg').textContent='讀不懂，請貼 [ ] 的整段';}
 });
 function renderLog(){
  $('#logList').innerHTML=posts.length?posts.slice(0,30).map(p=>`<article class="post">
@@ -694,7 +658,7 @@ function renderLog(){
   <div class="tagrow">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
   <p>${esc(p.text)}</p>
   <button type="button" data-del="${esc(p.id)}">刪除</button></div>
- </article>`).join(''):'<p class="empty">還沒有發文紀錄。在寫稿台挑好一版，按「存進紀錄」就會出現在這裡。</p>';
+ </article>`).join(''):'<p class="empty">還沒有紀錄，寫好一篇按「存進紀錄」</p>';
 }
 $('#logList').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;posts=posts.filter(p=>p.id!==id);store('posts',posts);renderLog();renderShots();check();});
 
@@ -702,7 +666,7 @@ $('#logList').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id
 $('#backup').addEventListener('click',()=>{
  const blob=new Blob([JSON.stringify({app:'jiujiu',v:1,at:Date.now(),radar,mine,posts,persona,shots:extraShots})],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='jiujiu-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();
- $('#bkMsg').textContent='已產生備份檔，存到雲端硬碟或傳給自己。';
+ $('#bkMsg').textContent='已下載備份檔';
 });
 $('#restoreBtn').addEventListener('click',()=>$('#restore').click());
 $('#restore').addEventListener('change',async e=>{
@@ -710,13 +674,13 @@ $('#restore').addEventListener('change',async e=>{
  try{const v=JSON.parse(await f.text());if(v.app!=='jiujiu')throw 0;
   if(v.radar?.items)radar=v.radar;mine=Array.isArray(v.mine)?v.mine:[];posts=Array.isArray(v.posts)?v.posts:[];persona=v.persona||null;extraShots=Array.isArray(v.shots)?v.shots:[];
   store('radar',radar);store('mine',mine);store('posts',posts);store('persona',persona);store('shots',extraShots);
-  fillPersona(persona);$('#personaWarn').hidden=!personaEmpty();renderRadar();renderLog();demo();$('#bkMsg').textContent='已還原。';
- }catch(err){$('#bkMsg').textContent='這不是酒酒小編室的備份檔。';}
+  fillPersona(persona);$('#personaWarn').hidden=!personaEmpty();renderRadar();renderLog();demo();$('#bkMsg').textContent='已還原';
+ }catch(err){$('#bkMsg').textContent='不是這裡的備份檔';}
  e.target.value='';
 });
 
 /* ---------- steps ---------- */
-const STEPS=[['營業時隨手拍','參考「這週拍什麼」，開蓋、熬湯、酒酒巡吧台，存在手機相簿。',0,'照舊'],['週日晚上更新梗雷達','複製查梗提示詞給 Claude，回覆貼回來。',20,'2 分鐘'],['週三公休寫稿','選照片和梗，複製提示詞給 Claude，回覆貼回來，看體檢、改幾個字。',55,'6 分鐘'],['排程並存進紀錄','存下加字的照片；Threads 內建排程，FB、IG 用 Meta Business Suite。',30,'3 分鐘'],['第一次使用：填人設','回答 6 題酒酒的真實個性，之後就不用再填。',35,'10 分鐘']];
+const STEPS=[['營業時隨手拍','參考「這週拍什麼」',0,'照舊'],['週日更新梗雷達','提示詞貼給 Claude，回覆貼回來',20,'2 分鐘'],['週三公休寫稿','選照片和梗，貼給 Claude，看體檢',55,'6 分鐘'],['排程、存紀錄','Threads 內建排程；FB、IG 用 Meta Business Suite',30,'3 分鐘'],['第一次：填人設','回答 6 題酒酒的個性',35,'10 分鐘']];
 $('#steps').innerHTML=STEPS.map(s=>`<div class="step"><b>${esc(s[0])}</b><div><div class="b"><i style="width:${s[2]}%"></i></div><p>${esc(s[1])}</p></div><div class="t">${esc(s[3])}</div></div>`).join('');
 
 /* ---------- boot ---------- */
