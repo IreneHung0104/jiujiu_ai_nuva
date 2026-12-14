@@ -687,6 +687,19 @@ $('#steps').innerHTML=STEPS.map(s=>`<div class="step"><b>${esc(s[0])}</b><div><d
 for(const r of document.querySelectorAll('input[name=mode]'))r.addEventListener('change',()=>{if(!res||res.demo)demo();});
 fillPersona(persona);$('#personaWarn').hidden=!personaEmpty();
 renderRadar();renderLog();demo();
+
+/* weekly radar published next to this page (radar.json); newer one wins */
+(async()=>{
+ try{
+  const r=await fetch('radar.json',{cache:'no-store'});if(!r.ok)return;
+  const v=await r.json();
+  if(!v||!Array.isArray(v.items)||!v.items.length)return;
+  const t=x=>Date.parse(x?.updatedAt||'')||0;
+  if(t(v)<=t(radar))return;
+  radar={weekOf:String(v.weekOf||''),updatedAt:String(v.updatedAt||''),items:v.items.map(m=>({id:String(m.id||''),name:String(m.name||''),light:['綠燈','黃燈','紅燈'].includes(m.light)?m.light:'黃燈',fresh:+m.fresh||0,what:String(m.what||''),use:String(m.use||''),why:String(m.why||''),until:String(m.until||''),source:safeUrl(m.source)})),shots:(Array.isArray(v.shots)?v.shots:[]).map(x=>({title:String(x.title||''),how:String(x.how||'')}))};
+  store('radar',radar);extraShots=[];store('shots',extraShots);renderRadar();if(!res||res.demo)demo();
+ }catch(e){}
+})();
 }
 
 </script>
